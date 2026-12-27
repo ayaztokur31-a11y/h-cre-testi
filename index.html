@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5. Sınıf Fen Bilimleri - Hücrenin Temel Kısımları İnteraktif Test (Sesli & Karışık)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- GİRİŞ EKRANI -->
+  <div id="menu-screen" class="header-card">
+    <h1>5. Sınıf Fen Bilimleri – Hücrenin Temel Kısımları</h1>
+    <p class="subtitle">Hücre Zarı, Hücre Duvarı, Sitoplazma, Çekirdek ve Kalıtsal Yapılar (10 Orta + 10 Zor Soru)</p>
+
+    <div class="controls-row">
+      <label for="duration-select" style="font-weight:700;">Süre:</label>
+      <select id="duration-select">
+        <option value="0">Süresiz</option>
+        <option value="15">15 Dakika</option>
+        <option value="20" selected>20 Dakika</option>
+        <option value="25">25 Dakika</option>
+        <option value="30">30 Dakika</option>
+      </select>
+
+      <label class="option-check">
+        <input type="checkbox" id="shuffle-questions-chk" checked>
+        Soruları Karıştır
+      </label>
+
+      <label class="option-check">
+        <input type="checkbox" id="shuffle-options-chk" checked>
+        Şıkları Karıştır
+      </label>
+
+      <label class="option-check">
+        <input type="checkbox" id="sound-chk" checked>
+        Ses Efektleri
+      </label>
+    </div>
+
+    <button class="btn" onclick="startQuiz()">Testi Başlat (20 Soru)</button>
+  </div>
+
+  <!-- SINAV EKRANI -->
+  <div id="quiz-screen" class="hidden">
+    <div class="top-bar">
+      <span class="badge" id="progress-text">Soru: 1 / 20</span>
+      <button class="sound-btn" id="sound-toggle-btn" onclick="toggleSound()">🔊 Ses Açık</button>
+      <span class="timer-box" id="timer-display">20:00</span>
+      <button class="btn btn-danger" style="padding:6px 14px;font-size:0.95rem;" onclick="finishQuiz(false)">Testi Bitir</button>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span id="q-number">Soru 1</span>
+        <div class="tag-group">
+          <span id="q-level" class="q-level-orta">Orta</span>
+          <span id="q-topic" class="q-topic">Konu</span>
+        </div>
+      </div>
+      <div id="q-visual"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="exp-box" id="exp-box"></div>
+
+      <div class="nav-bar">
+        <button class="btn btn-outline" id="prev-btn" onclick="changeQuestion(-1)">← Önceki</button>
+        <button class="btn" id="next-btn" onclick="changeQuestion(1)">Sonraki →</button>
+      </div>
+    </div>
+
+    <div class="q-dots" id="q-dots"></div>
+  </div>
+
+  <!-- SONUÇ EKRANI -->
+  <div id="result-screen" class="header-card hidden">
+    <h1 id="result-title">Test Tamamlandı!</h1>
+    <p class="subtitle" id="result-subtitle"></p>
+
+    <div class="result-grid">
+      <div class="stat-card" style="background:var(--ok-bg);border-color:var(--ok-border);color:var(--ok-text);">
+        <div class="stat-num" id="stat-correct">0</div>
+        <div>Doğru</div>
+      </div>
+      <div class="stat-card" style="background:var(--err-bg);border-color:var(--err-border);color:var(--err-text);">
+        <div class="stat-num" id="stat-wrong">0</div>
+        <div>Yanlış</div>
+      </div>
+      <div class="stat-card" style="background:#f1f5f9;">
+        <div class="stat-num" id="stat-empty">0</div>
+        <div>Boş</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+      <button class="btn" onclick="reviewQuiz()">Soruları İncele</button>
+      <button class="btn btn-outline" onclick="startQuiz()">Karıştırıp Yeniden Çöz</button>
+      <button class="btn btn-outline" onclick="goMenu()">Ana Menüye Dön</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
